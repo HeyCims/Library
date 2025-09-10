@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nous -- System</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body onload="checkRole()">
+  <header>
+    <div class="header-left">
+      <h1>📚 Nous System</h1>
+    </div>
+    <div class="header-center">
+      <input id="searchInput" placeholder="🔎 Cari judul atau pengarang..." />
+      <button id="resetFilterBtn" title="Reset filter">Reset</button>
+    </div>
+    <div class="header-right">
+      <button id="toggleTheme">🌙 Dark mode</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- kiri: grafik -->
+    <aside class="panel left-panel">
+      <h3>Statistik</h3>
+      <canvas id="statusChart" height="220"></canvas>
+      <h4 style="margin-top:18px">Jumlah per Tipe</h4>
+      <canvas id="typeChart" height="200"></canvas>
+    </aside>
+
+    <!-- tengah: list buku -->
+    <section class="panel center-panel">
+      <h3>Daftar Buku</h3>
+      <div id="bookList" class="book-list"></div>
+    </section>
+
+    <!-- kanan: filter, genre, tipe, tambah -->
+<aside class="panel right-panel"> 
+  <div class="card">
+    <h4>Filter</h4>
+    <select id="filterGenre"><option value="">--Genre--</option></select>
+    <select id="filterType"><option value="">--Tipe--</option></select>
+  </div>
+
+  <div class="card">
+    <h4>Genre</h4>
+    <ul id="genreList" class="lined-list"></ul>
+    <div class="small-form">
+      <input id="newGenre" placeholder="Tambah Genre" />
+      <button id="addGenreBtn" class="crud-button">Tambah</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>Tipe</h4>
+    <ul id="typeList" class="lined-list"></ul>
+    <div class="small-form">
+      <input id="newType" placeholder="Tambah Tipe" />
+      <button id="addTypeBtn" class="crud-button">Tambah</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h4>Tambah Buku</h4>
+    <form id="addBookForm">
+      <input id="title" placeholder="Judul" required />
+      <input id="author" placeholder="Pengarang" required />
+      <label class="muted">Pilih genre (ctrl untuk 1+)</label>
+      <select id="genre" multiple></select>
+      <label class="muted">Pilih tipe (ctrl untuk 1+)</label>
+      <select id="type" multiple></select>
+      <textarea id="synopsis" rows="3" placeholder="Sinopsis (opsional)"></textarea>
+      <label class="muted">Foto buku (opsional)</label>
+      <input id="bookPhoto" type="file" accept="image/*" capture="environment" />
+      <div style="display:flex;gap:8px;">
+        <button type="submit" class="crud-button">Tambah Buku</button>
+        <button type="button" id="clearFormBtn" class="crud-button">Kosongkan</button>
+      </div>
+    </form>
+  </div>
+</aside>
+  </main>
+
+  <!-- modal detail / edit / pinjam -->
+  <div id="bookModal" class="modal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModal">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
