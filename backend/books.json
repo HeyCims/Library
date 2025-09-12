@@ -1,22 +1,5 @@
 {
-  "books": [
-    {
-      "title": "11",
-      "author": "11",
-      "genre": [
-        "Fantasi"
-      ],
-      "type": [
-        "Komik"
-      ],
-      "synopsis": "",
-      "status": "Tersedia",
-      "borrower": null,
-      "startDate": null,
-      "endDate": null,
-      "borrowerPhoto": null
-    }
-  ],
+  "books": [],
   "genres": [
     "Drama"
   ],

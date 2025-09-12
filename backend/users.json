@@ -1,4 +1,0 @@
-[
-  { "username": "admin", "password": "12345", "role": "admin" },
-  { "username": "guest", "password": "guest", "role": "user" }
-]
